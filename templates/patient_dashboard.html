@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- 🔝 NAVBAR -->
+<nav class="bg-white shadow p-4 flex justify-between">
+  <h1 class="text-xl font-bold text-blue-600">🏥 HMS</h1>
+  <a href="/login/" class="text-red-500">Logout</a>
+</nav>
+
+<div class="max-w-6xl mx-auto p-6">
+
+  <!-- 🧑‍💻 TITLE -->
+  <h1 class="text-2xl font-bold mb-6">Available Appointments</h1>
+
+  <!-- 📅 SLOTS GRID -->
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    {% for slot in slots %}
+    <div class="bg-white p-5 rounded-xl shadow hover:shadow-lg transition">
+      
+      <!-- 👨‍⚕️ Doctor Info -->
+      <div class="flex items-center gap-4 mb-4">
+        <img src="https://via.placeholder.com/60"
+             class="rounded-full w-14 h-14">
+        
+        <div>
+          <h2 class="font-semibold text-lg">
+            Dr. {{ slot.doctor.username }}
+          </h2>
+          <p class="text-gray-500 text-sm">
+            Specialist
+          </p>
+        </div>
+      </div>
+
+      <!-- ⏰ Slot Info -->
+      <div class="mb-4">
+        <p class="text-gray-700">
+          📅 {{ slot.date }}
+        </p>
+        <p class="text-gray-700">
+          ⏰ {{ slot.start_time }} - {{ slot.end_time }}
+        </p>
+      </div>
+
+      <!-- 🟢 Book Button -->
+      <form method="post" action="/patient/book/{{ slot.id }}/">
+        {% csrf_token %}
+        <button type="submit"
+          class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600">
+          Book Appointment
+        </button>
+      </form>
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <!-- ❌ No Slots -->
+  {% if not slots %}
+    <p class="text-center text-gray-500 mt-10">
+      No available slots right now
+    </p>
+  {% endif %}
+
+</div>
+
+</body>
+</html>

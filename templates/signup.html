@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+
+<div class="bg-white p-8 rounded-xl shadow-md w-96">
+  <h2 class="text-2xl font-bold mb-4 text-center">Signup</h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input name="username" placeholder="Username"
+      class="w-full border p-2 mb-3 rounded">
+
+    <input name="password" type="password" placeholder="Password"
+      class="w-full border p-2 mb-3 rounded">
+
+    <select name="role" id="role" class="w-full border p-2 mb-3 rounded">
+      <option value="patient">Patient</option>
+      <option value="doctor">Doctor</option>
+    </select>
+
+    <!-- 👨‍⚕️ Doctor Extra Fields -->
+    <div id="doctorFields" class="hidden">
+
+      <input name="specialization" placeholder="Specialization"
+        class="w-full border p-2 mb-3 rounded">
+
+      <input name="experience" type="number" placeholder="Experience (years)"
+        class="w-full border p-2 mb-3 rounded">
+
+      <input name="profile_image" type="file"
+        class="w-full border p-2 mb-3 rounded">
+
+    </div>
+
+    <button class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">
+      Signup
+    </button>
+  </form>
+</div>
+
+<script>
+  const roleSelect = document.getElementById("role");
+  const doctorFields = document.getElementById("doctorFields");
+
+  roleSelect.addEventListener("change", () => {
+    if (roleSelect.value === "doctor") {
+      doctorFields.classList.remove("hidden");
+    } else {
+      doctorFields.classList.add("hidden");
+    }
+  });
+</script>
+
+</body>
+</html>
